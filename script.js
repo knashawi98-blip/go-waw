@@ -1,88 +1,88 @@
 const sampleRestaurants = [
   {
-    id: "sample-pasta",
-    name: "Pasta Club (sample)",
-    category: "Italian",
-    neighborhood: "Sample listing",
+    id: "sample-old-city",
+    name: "Old City Kitchen · demo",
+    category: "Arabic",
+    neighborhood: "Old City · demo",
     rating: "4.9",
-    time: "20–30 min",
-    fee: "Demo",
-    image: "./assets/pasta.svg",
-    menuItems: [{ name: "Signature pasta", price: 65000 }],
-    sample: true
-  },
-  {
-    id: "sample-burger",
-    name: "Sunny Burger (sample)",
-    category: "Burgers",
-    neighborhood: "Sample listing",
-    rating: "4.8",
-    time: "15–25 min",
-    fee: "Demo",
-    image: "./assets/burger.svg",
-    menuItems: [{ name: "Classic burger", price: 55000 }],
-    sample: true
-  },
-  {
-    id: "sample-bowl",
-    name: "Green Bowl (sample)",
-    category: "Healthy",
-    neighborhood: "Sample listing",
-    rating: "4.7",
-    time: "25–35 min",
-    fee: "Demo",
+    time: "35–45 min",
+    fee: "Preview",
     image: "./assets/bowl.svg",
-    menuItems: [{ name: "Garden bowl", price: 48000 }],
+    menuItems: [{ name: "Hummus & warm saj", price: 45000 }, { name: "Damascus mezze plate", price: 68000 }],
     sample: true
   },
   {
-    id: "sample-nori",
-    name: "Nori Kitchen (sample)",
-    category: "Asian",
-    neighborhood: "Sample listing",
-    rating: "4.9",
-    time: "20–30 min",
-    fee: "Demo",
-    image: "./assets/sushi.svg",
-    menuItems: [{ name: "Sushi set", price: 72000 }],
-    sample: true
-  },
-  {
-    id: "sample-pizza",
-    name: "Pine & Stone (sample)",
-    category: "Pizza",
-    neighborhood: "Sample listing",
-    rating: "4.6",
-    time: "25–40 min",
-    fee: "Demo",
-    image: "./assets/pizza.svg",
-    menuItems: [{ name: "House pizza", price: 60000 }],
-    sample: true
-  },
-  {
-    id: "sample-tacos",
-    name: "Casa Lime (sample)",
-    category: "Mexican",
-    neighborhood: "Sample listing",
+    id: "sample-grill",
+    name: "Damascus Grill · demo",
+    category: "Grills",
+    neighborhood: "Mezzeh · demo",
     rating: "4.8",
-    time: "20–35 min",
-    fee: "Demo",
+    time: "40–50 min",
+    fee: "Preview",
+    image: "./assets/burger.svg",
+    menuItems: [{ name: "Mixed grill plate", price: 95000 }, { name: "Charcoal chicken", price: 78000 }],
+    sample: true
+  },
+  {
+    id: "sample-mezzeh",
+    name: "Mezzeh Bites · demo",
+    category: "Arabic",
+    neighborhood: "Abu Rummaneh · demo",
+    rating: "4.7",
+    time: "30–40 min",
+    fee: "Preview",
+    image: "./assets/bowl.svg",
+    menuItems: [{ name: "Fatteh with chickpeas", price: 52000 }, { name: "Muhammara & bread", price: 42000 }],
+    sample: true
+  },
+  {
+    id: "sample-shawarma",
+    name: "Shawarma Corner · demo",
+    category: "Grills",
+    neighborhood: "Shaalan · demo",
+    rating: "4.9",
+    time: "25–35 min",
+    fee: "Preview",
+    image: "./assets/pasta.svg",
+    menuItems: [{ name: "Chicken shawarma wrap", price: 38000 }, { name: "Shawarma saj", price: 45000 }],
+    sample: true
+  },
+  {
+    id: "sample-sweets",
+    name: "Sweets of Sham · demo",
+    category: "Sweets",
+    neighborhood: "Midan · demo",
+    rating: "4.6",
+    time: "30–40 min",
+    fee: "Preview",
+    image: "./assets/pizza.svg",
+    menuItems: [{ name: "Warm kunafa", price: 55000 }, { name: "Pistachio baklava", price: 48000 }],
+    sample: true
+  },
+  {
+    id: "sample-bakery",
+    name: "Damascus Bakery · demo",
+    category: "Bakery",
+    neighborhood: "Rukn al-Din · demo",
+    rating: "4.8",
+    time: "25–35 min",
+    fee: "Preview",
     image: "./assets/tacos.svg",
-    menuItems: [{ name: "Street tacos", price: 52000 }],
+    menuItems: [{ name: "Cheese manoushe", price: 22000 }, { name: "Zaatar manoushe", price: 18000 }],
     sample: true
   }
 ];
 
 const STORAGE_KEY = "go-waw-damascus-partners-v1";
 const restaurantImages = {
-  Arabic: "./assets/pasta.svg",
+  Arabic: "./assets/bowl.svg",
   Asian: "./assets/sushi.svg",
   Burgers: "./assets/burger.svg",
-  Dessert: "./assets/tacos.svg",
-  Healthy: "./assets/bowl.svg",
+  Bakery: "./assets/tacos.svg",
+  Grills: "./assets/burger.svg",
   Italian: "./assets/pasta.svg",
-  Mexican: "./assets/tacos.svg",
   Pizza: "./assets/pizza.svg",
+  Sweets: "./assets/pasta.svg",
   Other: "./assets/pasta.svg"
 };
 const cart = [];
@@ -170,11 +170,16 @@ function renderRestaurants() {
     return matchesCategory && searchable.includes(currentQuery);
   });
 
+  if (!restaurants.length) {
+    grid.innerHTML = `<div class="restaurant-empty"><strong>No bites found just yet.</strong>Try a different search or pick another category.</div>`;
+    return;
+  }
+
   grid.innerHTML = restaurants.map((restaurant) => `
     <article class="restaurant-card">
       <div class="card-image">
-      <img src="${restaurantImage(restaurant)}" alt="${escapeHTML(restaurant.name)}" />
-        <span class="delivery-tag">${restaurant.sample ? "DEMO" : escapeHTML(restaurant.neighborhood)}</span>
+        <img src="${restaurantImage(restaurant)}" alt="${escapeHTML(restaurant.name)}" />
+        <span class="delivery-tag">${restaurant.sample ? "✳ SAMPLE" : escapeHTML(restaurant.neighborhood)}</span>
         <button class="favorite" aria-label="Favorite ${escapeHTML(restaurant.name)}">♡</button>
       </div>
       <div class="card-info">
@@ -182,7 +187,7 @@ function renderRestaurants() {
           <h3>${escapeHTML(restaurant.name)}</h3>
           ${restaurant.sample ? "" : '<span class="partner-tag">PARTNER</span>'}
         </div>
-        <p class="card-meta">${escapeHTML(restaurant.category)} · ${escapeHTML(restaurant.neighborhood)}</p>
+        <p class="card-meta"><span class="card-cuisine">${escapeHTML(restaurant.category)}</span><span class="meta-dot">·</span>${escapeHTML(restaurant.neighborhood)}</p>
         <div class="card-menu">
           ${restaurant.menuItems.map((item, index) => `
             <div class="card-menu-item">
@@ -318,7 +323,7 @@ function openMenuEditor(restaurant) {
 }
 
 function handleCheckout() {
-  window.alert("Checkout is a demo only. It does not send an order or take payment.");
+  window.alert("This is a preview only—your order isn’t sent and no payment is taken.");
 }
 
 renderRestaurants();

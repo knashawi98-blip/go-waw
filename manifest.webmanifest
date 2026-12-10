@@ -2,12 +2,12 @@
   "id": "./",
   "name": "GO WaW — Food Delivery",
   "short_name": "GO WaW",
-  "description": "Discover local favorites and order delicious food with GO WaW.",
+  "description": "Discover Damascus flavors, explore local restaurants, and find your next favorite with GO WaW.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f4ed",
-  "theme_color": "#f6f4ed",
+  "background_color": "#f7f4eb",
+  "theme_color": "#153f36",
   "icons": [
     {
       "src": "./assets/app-icon.svg",

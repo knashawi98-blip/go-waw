@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GO WaW — Food delivery</title>
-    <meta name="theme-color" content="#f6f4ed" />
-    <meta name="description" content="Discover local favorites and order delicious food with GO WaW." />
+    <meta name="theme-color" content="#153f36" />
+    <meta name="description" content="Discover Damascus flavors, explore local restaurants, and find your next favorite with GO WaW." />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./assets/app-icon.svg" />
@@ -13,9 +13,6 @@
   </head>
   <body>
     <header class="topbar">
-      <button class="icon-button menu-button" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
       <a class="brand" href="#" aria-label="GO WaW home">
         <img src="./assets/logo.svg" alt="" />
       </a>
@@ -29,14 +26,11 @@
       </button>
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
-        <input id="searchInput" type="search" placeholder="Search for food or restaurants" />
+        <input id="searchInput" type="search" placeholder="Search dishes, restaurants…" />
       </label>
-      <button class="icon-button account-button" aria-label="Account">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg>
-      </button>
       <button class="cart-button" id="cartButton">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2h10.2l2.1-7.7H6.2"></path><circle cx="9" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg>
-        <span>Cart</span>
+        <span>My basket</span>
         <b id="cartCount">0</b>
       </button>
     </header>
@@ -44,53 +38,67 @@
     <main>
       <section class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">LUNCH, DONE RIGHT</p>
-          <h1>Good food.<br />Fast delivery.</h1>
+          <div class="hero-kicker"><span class="live-dot"></span> A TASTE OF DAMASCUS</div>
+          <h1>Made for<br />the <em>love</em> of<br />good food.</h1>
+          <p class="hero-description">From the first bite to the last. Find the flavors you love, made right here in the city.</p>
           <div class="hero-actions">
-            <button class="primary-button" id="browseButton">Find food near you <span>→</span></button>
-            <button class="install-button" id="installButton" type="button">Install app</button>
+            <button class="primary-button" id="browseButton">Explore the menu <span>↗</span></button>
+            <span class="hero-note">YOUR NEIGHBORHOOD, ON THE MENU</span>
+            <button class="install-button" id="installButton" type="button">Install GO WaW <span>↓</span></button>
+          </div>
+          <div class="hero-stats">
+            <div><strong>Made</strong><span>with local love</span></div>
+            <i></i>
+            <div><strong>From</strong><span>Damascus kitchens</span></div>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <div class="hero-orbit orbit-one"></div>
-          <div class="hero-orbit orbit-two"></div>
-          <img src="./assets/pizza.svg" alt="" />
-          <div class="rating-float"><strong>4.9</strong><span>★</span><small>Top rated</small></div>
+          <div class="hero-stamp"><span>THE FLAVOUR<br />OF HOME</span><b>✳</b></div>
+          <img src="./assets/damascus-table.svg" alt="" />
+          <div class="hero-photo-caption"><span>صحتين</span><i></i><small>SAHTEIN · TO YOUR HEALTH</small></div>
         </div>
       </section>
 
-      <section class="categories" aria-label="Food categories">
-        <button class="category active" data-category="All"><span>🍽️</span><strong>All</strong></button>
-        <button class="category" data-category="Pizza"><span>🍕</span><strong>Pizza</strong></button>
-        <button class="category" data-category="Burgers"><span>🍔</span><strong>Burgers</strong></button>
-        <button class="category" data-category="Asian"><span>🍜</span><strong>Asian</strong></button>
-        <button class="category" data-category="Healthy"><span>🥗</span><strong>Healthy</strong></button>
-        <button class="category" data-category="Dessert"><span>🍩</span><strong>Dessert</strong></button>
-        <button class="category" data-category="Mexican"><span>🌮</span><strong>Mexican</strong></button>
+      <section class="discovery" id="explore">
+        <div class="category-heading">
+          <div><p class="eyebrow">SOMETHING FOR EVERY CRAVING</p><h2>What sounds good?</h2></div>
+          <span class="category-hint">PICK A MOOD <b>↓</b></span>
+        </div>
+        <div class="categories" aria-label="Food categories">
+          <button class="category active" data-category="All"><span>✳</span><strong>Everything</strong></button>
+          <button class="category" data-category="Arabic"><span>🥙</span><strong>Levantine</strong></button>
+          <button class="category" data-category="Grills"><span>🔥</span><strong>Grill &amp; kebab</strong></button>
+          <button class="category" data-category="Bakery"><span>🫓</span><strong>Bakery</strong></button>
+          <button class="category" data-category="Sweets"><span>🍯</span><strong>Something sweet</strong></button>
+          <button class="category" data-category="Pizza"><span>🍕</span><strong>Pizza</strong></button>
+          <button class="category" data-category="Burgers"><span>🍔</span><strong>Burgers</strong></button>
+          <button class="category" data-category="Asian"><span>🍜</span><strong>Asian</strong></button>
+        </div>
       </section>
 
       <section class="restaurant-section">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">DAMASCUS · DEMO MENUS</p>
-            <h2>Explore local food</h2>
+            <p class="eyebrow">A LITTLE LOCAL LOVE</p>
+            <h2>On the table today<span class="heading-period">.</span></h2>
           </div>
           <div class="slider-controls">
             <button class="icon-button" id="prevRestaurants" aria-label="Previous">←</button>
             <button class="icon-button" id="nextRestaurants" aria-label="Next">→</button>
           </div>
         </div>
-        <p class="demo-notice">Sample listings are for preview only. Restaurant names, menus, prices, and availability have not been verified.</p>
+        <div class="demo-notice"><span>✳</span> These are sample menus for the demo—not verified restaurant listings or current prices.</div>
         <div class="restaurant-grid" id="restaurantGrid"></div>
       </section>
 
-      <section class="partner-section">
-        <div>
-          <p class="eyebrow">DAMASCUS RESTAURANTS</p>
-          <h2>Bring your restaurant to GO WaW</h2>
-          <p>Register a restaurant and add a starter menu in this local demo.</p>
+      <section class="partner-section" id="partners">
+        <div class="partner-art" aria-hidden="true"><span>GO</span><b>✳</b></div>
+        <div class="partner-copy">
+          <p class="eyebrow">A SEAT AT OUR TABLE</p>
+          <h2>Good food deserves<br />to be discovered.</h2>
+          <p>Run a restaurant in Damascus? Put your menu in front of hungry neighbors.</p>
         </div>
-        <button class="primary-button" id="openPartnerForm" type="button">Register restaurant <span>→</span></button>
+        <button class="primary-button partner-cta" id="openPartnerForm" type="button">Become a partner <span>↗</span></button>
       </section>
 
       <section class="partner-management" id="partnerManagement" hidden>
@@ -103,6 +111,12 @@
         <div id="partnerList" class="partner-list"></div>
       </section>
     </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#" aria-label="GO WaW home"><img src="./assets/logo.svg" alt="" /></a>
+      <span>Made with love in Damascus <b>♥</b></span>
+      <small>GO WAW · A LOCAL FOOD DEMO</small>
+    </footer>
 
     <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
       <div class="drawer-header">
@@ -151,7 +165,7 @@
         <button class="dialog-close" id="closePartnerForm" type="button" aria-label="Close">×</button>
         <p class="eyebrow">DAMASCUS RESTAURANT PARTNER</p>
         <h2>Register your restaurant</h2>
-        <p class="form-note">This demo saves your listing only in this browser. It does not send an application.</p>
+        <p class="form-note">Preview only: this demo saves your listing in this browser; it doesn’t send an application to GO WaW.</p>
         <label class="form-field">Restaurant name
           <input name="name" required maxlength="70" placeholder="e.g. Your restaurant" />
         </label>
@@ -165,6 +179,7 @@
               <option>Mezzeh</option>
               <option>Midan</option>
               <option>Old City</option>
+              <option>Rukn al-Din</option>
               <option>Shaalan</option>
               <option>Other Damascus area</option>
             </select>
@@ -174,12 +189,13 @@
               <option value="">Choose cuisine</option>
               <option>Arabic</option>
               <option>Asian</option>
+              <option>Bakery</option>
               <option>Burgers</option>
-              <option>Dessert</option>
-              <option>Healthy</option>
+              <option>Grills</option>
               <option>Italian</option>
-              <option>Mexican</option>
+              <option>Arabic</option>
               <option>Pizza</option>
+              <option>Sweets</option>
               <option>Other</option>
             </select>
           </label>
