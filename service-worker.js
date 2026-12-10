@@ -1,9 +1,11 @@
-const CACHE_NAME = "go-waw-v4";
+const CACHE_NAME = "go-waw-v5";
 const APP_FILES = [
   "./",
   "./index.html",
   "./styles.css",
   "./script.js",
+  "./backend-client.js",
+  "./supabase-config.js",
   "./manifest.webmanifest",
   "./assets/logo.svg",
   "./assets/app-icon.svg",

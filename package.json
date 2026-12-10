@@ -1,0 +1,23 @@
+{
+  "name": "go-waw",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GO WaW food ordering app for Damascus",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "cap:sync": "npm run build && cap sync ios",
+    "ios:open": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/ios": "^7.4.3"
+  },
+  "overrides": {
+    "tar": "^8.0.2"
+  }
+}

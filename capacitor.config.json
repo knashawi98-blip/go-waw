@@ -1,0 +1,8 @@
+{
+  "appId": "com.gowaw.app",
+  "appName": "GO WaW",
+  "webDir": "dist",
+  "ios": {
+    "contentInset": "automatic"
+  }
+}
