@@ -1,17 +1,17 @@
 :root {
   color-scheme: light;
-  --ink: #1d2921;
+  --ink: #202a21;
   --forest: #153f36;
-  --forest-deep: #10362e;
-  --leaf: #ddecbd;
-  --sage: #dce8d8;
-  --cream: #f7f4eb;
-  --paper: #fffcf6;
-  --tomato: #e5744c;
-  --gold: #f0bf67;
-  --muted: #788076;
-  --line: #e9e5d9;
-  --shadow: 0 18px 55px rgba(37, 46, 34, .09);
+  --forest-deep: #0e3029;
+  --leaf: #e1e9ce;
+  --sage: #e1ebe0;
+  --cream: #faf4e8;
+  --paper: #fffdf7;
+  --tomato: #cb6046;
+  --gold: #e8bc5c;
+  --muted: #74796f;
+  --line: #e9e1d1;
+  --shadow: 0 18px 55px rgba(37, 46, 34, .11);
 }
 
 * { box-sizing: border-box; }
@@ -21,7 +21,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: url("./assets/damascus-pattern.svg");
+  background-size: 112px;
   font-family: "DM Sans", "Arial", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -36,20 +38,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .topbar {
   min-height: 82px;
   display: grid;
-  grid-template-columns: 152px minmax(180px, 230px) minmax(240px, 1fr) 90px 148px;
+  grid-template-columns: 160px minmax(180px, 230px) minmax(240px, 1fr) 90px 148px;
   align-items: center;
   gap: 25px;
   padding: 0 max(5vw, calc((100vw - 1440px) / 2));
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(255, 252, 246, .94);
-  border-bottom: 1px solid rgba(226, 221, 208, .72);
+  background: rgba(255, 253, 247, .96);
+  border-bottom: 2px solid rgba(232, 188, 92, .68);
+  box-shadow: 0 6px 24px rgba(21, 63, 54, .06);
   backdrop-filter: blur(18px);
 }
 
-.brand { width: 138px; display: inline-flex; text-decoration: none; }
-.brand img { display: block; width: 100%; height: auto; }
+.brand { width: 150px; display: inline-flex; text-decoration: none; }
+.brand img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 4px rgba(21, 63, 54, .12)); }
 
 .delivery-picker {
   min-width: 0;
@@ -85,7 +88,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   gap: 11px;
   padding: 0 15px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 999px;
   background: white;
   transition: border-color .2s, box-shadow .2s;
 }
@@ -101,9 +104,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   align-items: center;
   justify-content: center;
   gap: 9px;
-  border: 0;
-  border-radius: 7px;
-  background: var(--forest);
+  border: 1px solid rgba(232, 188, 92, .5);
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--forest), var(--forest-deep));
   color: white;
   font-size: 12px;
   font-weight: 700;
@@ -123,10 +126,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   grid-template-columns: .96fr 1.04fr;
   overflow: hidden;
   position: relative;
-  border-radius: 14px;
+  border: 1px solid rgba(232, 188, 92, .45);
+  border-radius: 18px;
   background:
-    radial-gradient(ellipse at 2% 5%, rgba(108, 146, 106, .22), transparent 33%),
-    radial-gradient(ellipse at 96% 95%, rgba(221, 236, 189, .12), transparent 39%),
+    radial-gradient(ellipse at 2% 5%, rgba(108, 146, 106, .24), transparent 33%),
+    radial-gradient(ellipse at 96% 95%, rgba(221, 236, 189, .16), transparent 39%),
+    url("./assets/damascus-pattern.svg") 0 0 / 112px,
     var(--forest);
   color: white;
   box-shadow: 0 22px 65px rgba(21, 63, 54, .15);
@@ -155,7 +160,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px rgba(240, 191, 103, .14); }
 .hero h1 {
   margin: 24px 0 17px;
-  font-family: "Manrope", "DM Sans", sans-serif;
+  font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(56px, 6.3vw, 86px);
   font-weight: 800;
   line-height: .96;
@@ -173,7 +178,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   padding: 0 19px;
   border: 0;
   border-radius: 6px;
-  background: var(--tomato);
+  background: linear-gradient(135deg, #d8734e, #bb4f3b);
   color: white;
   font-size: 12px;
   font-weight: 800;
@@ -212,8 +217,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   position: relative;
   z-index: 1;
   border: 7px solid rgba(255, 250, 239, .72);
-  border-radius: 9px;
-  transform: rotate(2deg);
+  border-radius: 48% 48% 14px 14px / 22% 22% 14px 14px;
+  transform: rotate(1deg);
   box-shadow: 0 22px 55px rgba(0, 0, 0, .29);
 }
 .hero-stamp {
@@ -260,10 +265,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .discovery { padding: 57px 0 8px; }
 .category-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
-.eyebrow { margin: 0 0 10px; color: #7e866f; font-size: 9px; font-weight: 800; letter-spacing: 1.8px; }
+.eyebrow { margin: 0 0 10px; color: #88744d; font-size: 9px; font-weight: 800; letter-spacing: 1.8px; }
 .category-heading h2, .section-heading h2 {
   margin: 0;
-  font-family: "Manrope", "DM Sans", sans-serif;
+  font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(28px, 3vw, 36px);
   font-weight: 800;
   letter-spacing: -1.6px;
@@ -287,8 +292,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   justify-content: flex-start;
   gap: 10px;
   padding: 0 13px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  border: 1px solid #e8dfcc;
+  border-radius: 12px;
   background: white;
   color: var(--ink);
   text-align: left;
@@ -298,7 +303,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .category:hover { transform: translateY(-2px); border-color: #b6c3a9; }
 .category span { width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 50%; background: var(--cream); font-size: 19px; }
 .category strong { font-size: 10px; font-weight: 700; }
-.category.active { border-color: var(--forest); background: var(--forest); color: white; }
+.category.active { border-color: var(--gold); background: linear-gradient(135deg, var(--forest), var(--forest-deep)); color: white; box-shadow: 0 8px 18px rgba(21, 63, 54, .15); }
 .category.active span { background: rgba(255,255,255,.13); }
 
 .restaurant-section { padding: 48px 0 82px; }
@@ -325,14 +330,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .restaurant-card {
   min-width: 0;
   padding: 9px 9px 15px;
-  border: 1px solid #efecdf;
-  border-radius: 9px;
-  background: white;
-  box-shadow: 0 5px 17px rgba(41, 47, 34, .035);
+  border: 1px solid #e8dfcc;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #fffefa, #fffaf0);
+  box-shadow: 0 8px 22px rgba(41, 47, 34, .055);
   transition: transform .22s, box-shadow .22s, border-color .22s;
 }
-.restaurant-card:hover { transform: translateY(-4px); border-color: #e0ddce; box-shadow: var(--shadow); }
-.card-image { height: auto; aspect-ratio: 1.61; overflow: hidden; position: relative; border-radius: 5px; background: var(--cream); }
+.restaurant-card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: var(--shadow); }
+.card-image { height: auto; aspect-ratio: 1.61; overflow: hidden; position: relative; border-radius: 10px; background: var(--cream); }
 .card-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .4s; }
 .restaurant-card:hover .card-image img { transform: scale(1.045); }
 .delivery-tag {
@@ -341,7 +346,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   top: 10px;
   padding: 7px 9px;
   border: 1px solid rgba(255,255,255,.35);
-  border-radius: 3px;
+  border-radius: 999px;
   background: rgba(255, 252, 246, .96);
   color: var(--forest);
   font-size: 8px;
@@ -367,7 +372,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .favorite.active { color: var(--tomato); }
 .card-info { padding: 13px 4px 0; }
 .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.card-title-row h3 { margin: 0; font-family: "Manrope", "DM Sans", sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -.3px; }
+.card-title-row h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 16px; font-weight: 800; letter-spacing: -.3px; }
 .partner-tag { flex: 0 0 auto; padding: 5px 7px; border-radius: 3px; background: #e8f0df; color: var(--forest); font-size: 7px; font-weight: 900; letter-spacing: .7px; }
 .card-meta { display: flex; align-items: center; gap: 7px; margin: 6px 0 13px; color: var(--muted); font-size: 10px; }
 .card-cuisine { color: #626b5b; font-weight: 700; }
@@ -407,9 +412,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   gap: clamp(26px, 5vw, 76px);
   overflow: hidden;
   position: relative;
-  border-radius: 12px;
+  border: 1px solid rgba(232, 188, 92, .45);
+  border-radius: 18px;
   background:
     radial-gradient(circle at 5% 10%, rgba(221, 236, 189, .16), transparent 29%),
+    url("./assets/damascus-pattern.svg") 0 0 / 112px,
     var(--forest);
   color: white;
 }
@@ -469,7 +476,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   gap: 18px;
   padding: 20px max(5vw, calc((100vw - 1440px) / 2));
   border-top: 1px solid var(--line);
-  background: #f5f1e7;
+  background: linear-gradient(rgba(250, 244, 232, .92), rgba(250, 244, 232, .92)), url("./assets/damascus-pattern.svg") 0 0 / 96px;
 }
 .footer-brand { width: 104px; display: inline-flex; }
 .footer-brand img { width: 100%; }
@@ -591,8 +598,8 @@ dialog h2 { margin: 0 0 21px; font-family: "Manrope", sans-serif; font-size: 27p
 }
 
 @media (max-width: 1050px) {
-  .topbar { grid-template-columns: 128px 190px minmax(180px, 1fr) 80px 130px; gap: 12px; padding: 0 28px; }
-  .brand { width: 124px; }
+  .topbar { grid-template-columns: 136px 190px minmax(180px, 1fr) 80px 130px; gap: 12px; padding: 0 28px; }
+  .brand { width: 132px; }
   .hero { min-height: 490px; grid-template-columns: .95fr 1.05fr; }
   .hero-copy { padding-left: 46px; }
   .hero h1 { font-size: clamp(52px, 6.2vw, 70px); letter-spacing: -4px; }
@@ -611,13 +618,13 @@ dialog h2 { margin: 0 0 21px; font-family: "Manrope", sans-serif; font-size: 27p
     gap: 10px;
     padding: 0 16px;
   }
-  .brand { width: 116px; }
+  .brand { width: 112px; }
   .delivery-picker { display: none; }
   .search { height: 42px; grid-row: 2; grid-column: 1 / -1; margin: 0 0 10px; }
   .topbar:has(.search) { padding-bottom: 0; }
   .account-button { height: 35px; padding: 0 9px; font-size: 9px; }
   .cart-button { width: 105px; height: 39px; gap: 7px; font-size: 9px; }
-  .hero { width: calc(100% - 24px); min-height: 0; margin-top: 14px; grid-template-columns: 1fr; border-radius: 9px; }
+  .hero { width: calc(100% - 24px); min-height: 0; margin-top: 14px; grid-template-columns: 1fr; border-radius: 13px; }
   .hero-copy { padding: 39px 24px 21px; }
   .hero-kicker { font-size: 8px; letter-spacing: 1.6px; }
   .hero h1 { margin: 19px 0 13px; font-size: clamp(53px, 13vw, 70px); letter-spacing: -3.8px; }

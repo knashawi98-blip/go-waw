@@ -1,7 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#2c5c45"/>
-  <circle cx="256" cy="256" r="176" fill="#ddf46a"/>
-  <path d="M159 180h112v45h-57v34h49v44h-49v34h59v45H159z" fill="#171916"/>
-  <path d="M293 180h58l-45 202h-56z" fill="#f06b3b"/>
-  <circle cx="371" cy="365" r="22" fill="#171916"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">GO WaW Damascus food delivery</title>
+  <defs>
+    <pattern id="tile" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M36 5 43 27 67 19 52 36 67 53 43 45 36 67 29 45 5 53 20 36 5 19 29 27Z" fill="none" stroke="#e8bc5c" stroke-opacity=".15" stroke-width="2"/>
+      <circle cx="36" cy="36" r="5" fill="#e8bc5c" fill-opacity=".12"/>
+    </pattern>
+  </defs>
+  <rect width="512" height="512" fill="#153f36"/>
+  <rect width="512" height="512" fill="url(#tile)"/>
+  <rect x="19" y="19" width="474" height="474" rx="118" fill="none" stroke="#e8bc5c" stroke-width="3"/>
+  <rect x="30" y="30" width="452" height="452" rx="108" fill="none" stroke="#fff6e5" stroke-opacity=".25" stroke-width="2"/>
+  <circle cx="256" cy="244" r="174" fill="#e8bc5c"/>
+  <circle cx="256" cy="244" r="161" fill="#fff6e5" stroke="#153f36" stroke-width="5"/>
+  <path d="M256 95 278 151 337 132 301 184 353 220 291 220 291 282 256 236 221 282 221 220 159 220 211 184 175 132 234 151Z" fill="#e8bc5c" fill-opacity=".34"/>
+  <circle cx="256" cy="244" r="113" fill="#fff6e5"/>
+  <text x="256" y="258" fill="#153f36" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="700" letter-spacing="-8" text-anchor="middle">GO</text>
+  <path d="M168 282h176" stroke="#d76549" stroke-width="5" stroke-linecap="round"/>
+  <text x="256" y="340" fill="#153f36" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="800" letter-spacing="8" text-anchor="middle">WAW</text>
+  <g fill="#d76549">
+    <circle cx="83" cy="256" r="8"/>
+    <circle cx="429" cy="256" r="8"/>
+    <circle cx="256" cy="83" r="8"/>
+    <circle cx="256" cy="429" r="8"/>
+  </g>
 </svg>

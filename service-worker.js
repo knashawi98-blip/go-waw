@@ -1,4 +1,4 @@
-const CACHE_NAME = "go-waw-v5";
+const CACHE_NAME = "go-waw-v6";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -9,13 +9,15 @@ const APP_FILES = [
   "./manifest.webmanifest",
   "./assets/logo.svg",
   "./assets/app-icon.svg",
+  "./assets/app-icon.png",
   "./assets/pizza.svg",
   "./assets/pasta.svg",
   "./assets/burger.svg",
   "./assets/bowl.svg",
   "./assets/sushi.svg",
   "./assets/tacos.svg",
-  "./assets/damascus-table.svg"
+  "./assets/damascus-table.svg",
+  "./assets/damascus-pattern.svg"
 ];
 
 self.addEventListener("install", (event) => {
