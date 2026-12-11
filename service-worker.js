@@ -1,4 +1,4 @@
-const CACHE_NAME = "go-waw-v7";
+const CACHE_NAME = "go-waw-v8";
 const APP_FILES = [
   "./",
   "./index.html",
