@@ -1,12 +1,12 @@
 const sampleRestaurants = [
   {
     id: "sample-old-city",
-    name: "Old City Kitchen · demo",
+    name: "Old City Kitchen",
     category: "Arabic",
-    neighborhood: "Old City · demo",
+    neighborhood: "Old City",
     rating: "4.9",
     time: "35–45 min",
-    fee: "Preview",
+    highlight: "Damascus favourite",
     delivery_fee: 5000,
     image: "./assets/bowl.svg",
     menuItems: [{ name: "Hummus & warm saj", price: 45000 }, { name: "Damascus mezze plate", price: 68000 }],
@@ -14,12 +14,12 @@ const sampleRestaurants = [
   },
   {
     id: "sample-grill",
-    name: "Damascus Grill · demo",
+    name: "Damascus Grill",
     category: "Grills",
-    neighborhood: "Mezzeh · demo",
+    neighborhood: "Mezzeh",
     rating: "4.8",
     time: "40–50 min",
-    fee: "Preview",
+    highlight: "Charcoal cooked",
     delivery_fee: 8000,
     image: "./assets/burger.svg",
     menuItems: [{ name: "Mixed grill plate", price: 95000 }, { name: "Charcoal chicken", price: 78000 }],
@@ -27,12 +27,12 @@ const sampleRestaurants = [
   },
   {
     id: "sample-mezzeh",
-    name: "Mezzeh Bites · demo",
+    name: "Mezzeh Bites",
     category: "Arabic",
-    neighborhood: "Abu Rummaneh · demo",
+    neighborhood: "Abu Rummaneh",
     rating: "4.7",
     time: "30–40 min",
-    fee: "Preview",
+    highlight: "Mezze to share",
     delivery_fee: 7000,
     image: "./assets/bowl.svg",
     menuItems: [{ name: "Fatteh with chickpeas", price: 52000 }, { name: "Muhammara & bread", price: 42000 }],
@@ -40,12 +40,12 @@ const sampleRestaurants = [
   },
   {
     id: "sample-shawarma",
-    name: "Shawarma Corner · demo",
+    name: "Shawarma Corner",
     category: "Grills",
-    neighborhood: "Shaalan · demo",
+    neighborhood: "Shaalan",
     rating: "4.9",
     time: "25–35 min",
-    fee: "Preview",
+    highlight: "Quick & tasty",
     delivery_fee: 5000,
     image: "./assets/pasta.svg",
     menuItems: [{ name: "Chicken shawarma wrap", price: 38000 }, { name: "Shawarma saj", price: 45000 }],
@@ -53,12 +53,12 @@ const sampleRestaurants = [
   },
   {
     id: "sample-sweets",
-    name: "Sweets of Sham · demo",
+    name: "Sweets of Sham",
     category: "Sweets",
-    neighborhood: "Midan · demo",
+    neighborhood: "Midan",
     rating: "4.6",
     time: "30–40 min",
-    fee: "Preview",
+    highlight: "A sweet ending",
     delivery_fee: 6000,
     image: "./assets/pizza.svg",
     menuItems: [{ name: "Warm kunafa", price: 55000 }, { name: "Pistachio baklava", price: 48000 }],
@@ -66,15 +66,93 @@ const sampleRestaurants = [
   },
   {
     id: "sample-bakery",
-    name: "Damascus Bakery · demo",
+    name: "Damascus Bakery",
     category: "Bakery",
-    neighborhood: "Rukn al-Din · demo",
+    neighborhood: "Rukn al-Din",
     rating: "4.8",
     time: "25–35 min",
-    fee: "Preview",
+    highlight: "Fresh from the oven",
     delivery_fee: 4000,
     image: "./assets/tacos.svg",
     menuItems: [{ name: "Cheese manoushe", price: 22000 }, { name: "Zaatar manoushe", price: 18000 }],
+    sample: true
+  },
+  {
+    id: "sample-olive-ember",
+    name: "Olive & Ember",
+    category: "Italian",
+    neighborhood: "Abu Rummaneh",
+    rating: "4.8",
+    time: "30–40 min",
+    highlight: "Stone-baked comfort",
+    delivery_fee: 7500,
+    image: "./assets/pasta.svg",
+    menuItems: [{ name: "Creamy mushroom pasta", price: 72000 }, { name: "Basil tomato penne", price: 64000 }],
+    sample: true
+  },
+  {
+    id: "sample-bab-sharqi",
+    name: "Bab Sharqi Bowls",
+    category: "Arabic",
+    neighborhood: "Bab Sharqi",
+    rating: "4.7",
+    time: "25–35 min",
+    highlight: "Bright, fresh mezze",
+    delivery_fee: 5500,
+    image: "./assets/bowl.svg",
+    menuItems: [{ name: "Fattoush & grilled halloumi", price: 59000 }, { name: "Lemon herb chicken bowl", price: 76000 }],
+    sample: true
+  },
+  {
+    id: "sample-juniper-saj",
+    name: "Juniper Saj",
+    category: "Bakery",
+    neighborhood: "Malki",
+    rating: "4.9",
+    time: "20–30 min",
+    highlight: "Rolled fresh to order",
+    delivery_fee: 4500,
+    image: "./assets/tacos.svg",
+    menuItems: [{ name: "Sujuk & cheese saj", price: 34000 }, { name: "Zaatar, labneh & mint", price: 29000 }],
+    sample: true
+  },
+  {
+    id: "sample-pistachio-lane",
+    name: "Pistachio Lane",
+    category: "Sweets",
+    neighborhood: "Old City",
+    rating: "4.9",
+    time: "30–40 min",
+    highlight: "Made for sharing",
+    delivery_fee: 5000,
+    image: "./assets/pizza.svg",
+    menuItems: [{ name: "Pistachio cream kunafa", price: 58000 }, { name: "Assorted baklava box", price: 65000 }],
+    sample: true
+  },
+  {
+    id: "sample-little-damascus-oven",
+    name: "Little Damascus Oven",
+    category: "Pizza",
+    neighborhood: "Shaalan",
+    rating: "4.6",
+    time: "35–45 min",
+    highlight: "Straight from the oven",
+    delivery_fee: 8000,
+    image: "./assets/pizza.svg",
+    menuItems: [{ name: "Garden zaatar flatbread", price: 49000 }, { name: "Smoky cheese pizza", price: 69000 }],
+    sample: true
+  },
+  {
+    id: "sample-nori-garden",
+    name: "Nori Garden",
+    category: "Asian",
+    neighborhood: "Mezzeh",
+    rating: "4.7",
+    time: "35–45 min",
+    highlight: "A little something new",
+    delivery_fee: 8500,
+    image: "./assets/sushi.svg",
+    menuItems: [{ name: "Crispy vegetable rolls", price: 62000 }, { name: "Sesame noodle bowl", price: 71000 }],
     sample: true
   }
 ];
@@ -211,15 +289,20 @@ function renderRestaurants() {
     <article class="restaurant-card">
       <div class="card-image">
         <img src="${restaurantImage(restaurant)}" alt="${escapeHTML(restaurant.name)}" />
-        <span class="delivery-tag">${restaurant.sample ? "✳ SAMPLE" : escapeHTML(restaurant.neighborhood)}</span>
+        <span class="delivery-tag">${restaurant.sample ? "✳ SAMPLE MENU" : "✳ PARTNER"}</span>
         <button class="favorite" aria-label="Favorite ${escapeHTML(restaurant.name)}">♡</button>
       </div>
       <div class="card-info">
+        <p class="card-highlight"><span aria-hidden="true">✦</span> ${escapeHTML(restaurant.highlight || (restaurant.sample ? "A taste of Damascus" : "Local restaurant"))}</p>
         <div class="card-title-row">
           <h3>${escapeHTML(restaurant.name)}</h3>
           ${restaurant.sample ? "" : '<span class="partner-tag">PARTNER</span>'}
         </div>
         <p class="card-meta"><span class="card-cuisine">${escapeHTML(restaurant.category)}</span><span class="meta-dot">·</span>${escapeHTML(restaurant.neighborhood)}</p>
+        <div class="restaurant-facts">
+          ${restaurant.rating ? `<span class="restaurant-rating"><span aria-hidden="true">★</span> ${escapeHTML(restaurant.rating)}</span>` : ""}
+          ${restaurant.time ? `<span>${escapeHTML(restaurant.time)}</span>` : ""}
+        </div>
         <p class="delivery-fee">Delivery · ${formatPrice(restaurant.delivery_fee || 0)}</p>
         <div class="card-menu">
           ${restaurant.menuItems.map((item, index) => `

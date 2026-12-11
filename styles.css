@@ -324,34 +324,36 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   transition: background .18s, border-color .18s;
 }
 .icon-button:hover { border-color: var(--forest); background: var(--forest); color: white; }
-.demo-notice { display: flex; align-items: center; gap: 8px; margin: -5px 0 22px; color: #85877c; font-size: 11px; line-height: 1.5; }
-.demo-notice span { color: var(--tomato); font-size: 14px; }
-.restaurant-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 27px 22px; }
+.demo-notice { display: flex; align-items: center; gap: 10px; margin: -5px 0 22px; padding: 11px 15px; border: 1px solid #ecdfc3; border-radius: 10px; background: linear-gradient(100deg, #fff8e8, rgba(255,255,255,.82)); color: #77766a; font-size: 10px; line-height: 1.55; }
+.demo-notice span { display: grid; width: 25px; height: 25px; place-items: center; flex: 0 0 auto; border-radius: 50%; background: #f3e5bf; color: #946c2a; font-size: 14px; }
+.restaurant-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; }
 .restaurant-card {
   min-width: 0;
-  padding: 9px 9px 15px;
+  padding: 8px 8px 13px;
   border: 1px solid #e8dfcc;
-  border-radius: 15px;
+  border-radius: 17px;
   background: linear-gradient(145deg, #fffefa, #fffaf0);
-  box-shadow: 0 8px 22px rgba(41, 47, 34, .055);
+  box-shadow: 0 8px 22px rgba(41, 47, 34, .055), inset 0 1px 0 rgba(255,255,255,.9);
   transition: transform .22s, box-shadow .22s, border-color .22s;
 }
-.restaurant-card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: var(--shadow); }
-.card-image { height: auto; aspect-ratio: 1.61; overflow: hidden; position: relative; border-radius: 10px; background: var(--cream); }
+.restaurant-card:hover { transform: translateY(-5px); border-color: #d7b86f; box-shadow: 0 20px 36px rgba(41,47,34,.12); }
+.card-image { height: auto; aspect-ratio: 1.72; overflow: hidden; position: relative; border-radius: 11px; background: var(--cream); }
 .card-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .4s; }
 .restaurant-card:hover .card-image img { transform: scale(1.045); }
+.card-image::after { content: ""; position: absolute; inset: 45% 0 0; pointer-events: none; background: linear-gradient(0deg, rgba(18,45,36,.12), transparent); }
 .delivery-tag {
   position: absolute;
+  z-index: 1;
   left: 10px;
   top: 10px;
-  padding: 7px 9px;
-  border: 1px solid rgba(255,255,255,.35);
+  padding: 7px 10px;
+  border: 1px solid rgba(255,255,255,.65);
   border-radius: 999px;
-  background: rgba(255, 252, 246, .96);
+  background: rgba(255, 253, 247, .96);
   color: var(--forest);
-  font-size: 8px;
+  font-size: 7px;
   font-weight: 900;
-  letter-spacing: .6px;
+  letter-spacing: .8px;
 }
 .favorite {
   width: 32px;
@@ -359,6 +361,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   display: grid;
   place-items: center;
   position: absolute;
+  z-index: 1;
   right: 10px;
   top: 10px;
   border: 0;
@@ -370,21 +373,29 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .favorite:hover { transform: scale(1.08); }
 .favorite.active { color: var(--tomato); }
-.card-info { padding: 13px 4px 0; }
+.card-info { padding: 11px 5px 0; }
+.card-highlight { display: flex; align-items: center; gap: 5px; margin: 0 0 7px; color: #96713b; font-size: 8px; font-weight: 800; letter-spacing: .45px; text-transform: uppercase; }
+.card-highlight span { color: #c88939; font-size: 11px; }
 .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.card-title-row h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 16px; font-weight: 800; letter-spacing: -.3px; }
+.card-title-row h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 18px; font-weight: 800; letter-spacing: -.35px; }
 .partner-tag { flex: 0 0 auto; padding: 5px 7px; border-radius: 3px; background: #e8f0df; color: var(--forest); font-size: 7px; font-weight: 900; letter-spacing: .7px; }
-.card-meta { display: flex; align-items: center; gap: 7px; margin: 6px 0 13px; color: var(--muted); font-size: 10px; }
+.card-meta { display: flex; align-items: center; gap: 7px; margin: 5px 0 8px; color: var(--muted); font-size: 10px; }
 .card-cuisine { color: #626b5b; font-weight: 700; }
 .meta-dot { color: var(--tomato); }
-.delivery-fee { margin: -7px 0 10px; color: #7c806f; font-size: 9px; font-weight: 700; }
-.card-menu { border-top: 1px solid #f0eee6; }
-.card-menu-item { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid #f0eee6; }
+.restaurant-facts { min-height: 23px; display: flex; align-items: center; gap: 8px; margin-bottom: 9px; color: #697267; font-size: 9px; }
+.restaurant-facts > span + span::before { content: "·"; margin-right: 8px; color: #b6a883; }
+.restaurant-rating { padding: 4px 7px; border-radius: 999px; background: #f5ecd4; color: #6b542b; font-weight: 800; }
+.restaurant-rating span { color: #c8872d; }
+.delivery-fee { display: inline-flex; align-items: center; min-height: 24px; margin: 0 0 9px; padding: 4px 8px; border-radius: 999px; background: #eef2e7; color: #516346; font-size: 8px; font-weight: 800; }
+.card-menu { border-top: 1px solid #e9e1d1; }
+.card-menu-item { min-height: 49px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid #f0eee6; }
 .card-menu-item:last-child { border-bottom: 0; }
 .card-menu-item > span { min-width: 0; }
 .card-menu-item strong, .card-menu-item small { display: block; }
 .card-menu-item strong { overflow: hidden; font-size: 11px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
 .card-menu-item small { margin-top: 4px; color: #8a8b7f; font-size: 10px; }
+.card-menu-item .add-button { border-color: #dfd4b8; background: #fffdf7; }
+.card-menu-item .add-button:hover { border-color: var(--forest); background: var(--forest); }
 .add-button {
   width: 31px;
   height: 31px;
